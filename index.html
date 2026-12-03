@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>あおき俊幸 | 美浜スマート・シティ構想Iot編</title>
+    <meta name="description" content="あおき俊幸が提案する、千葉市美浜区の未来に向けた「美浜スマート・シティ構想」の紹介ページです。">
+    <meta name="keywords" content="あおき俊幸, 美浜スマート・シティ構想, 千葉市, 美浜区">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="main-wrapper">
+        <div class="video-container" id="videoContainer">
+            <div class="video-telop">
+                <div class="telop-name">あおき俊幸</div>
+                <div class="telop-title">美浜スマート・シティ構想</div>
+            </div>
+
+            <video id="myVideo" playsinline preload="metadata">
+                <source src="美浜スマート・シティ構想.mp4" type="video/mp4">
+                お使いのブラウザは動画再生に対応していません。
+            </video>
+
+            <div id="playOverlay" class="play-overlay">
+                <div class="play-icon">▶</div>
+                <p>動画を再生する</p>
+            </div>
+
+            <div id="controlsArea" class="controls-side-bar">
+                <div id="exitButton" class="control-btn exit-btn">閉じる ×</div>
+                <div id="rewindButton" class="control-btn">10s ↩</div>
+                <div id="pauseButton" class="control-btn">II / ▶</div>
+                <div id="stopButton" class="control-btn stop-btn">最初へ ⟲</div>
+            </div>
+
+            <div class="bottom-controls-overlay">
+                <div class="left-controls">
+                    <div id="muteButton" class="mute-btn">消音 🔇</div>
+                    <input type="range" id="volumeBar" value="1" step="0.1" min="0" max="1">
+                </div>
+                <div class="center-controls">
+                    <div id="timeDisplay" class="time-display">0:00 / 0:00</div>
+                    <input type="range" id="seekBar" value="0" step="0.1" min="0">
+                </div>
+            </div>
+        </div>
+
+        <div class="description-box">
+            <div class="desc-header">
+                <h3>あおき俊幸後援会</h3>
+            </div>
+            <div class="desc-content">
+                <p><strong>美浜スマート・シティ構想：</strong>防災・医療・交通・産業をデジタルでつなぎ、災害に強く高齢者にもやさしい安全で便利なまちをつくる構想です。</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

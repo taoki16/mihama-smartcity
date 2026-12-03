@@ -1,0 +1,115 @@
+body {
+    margin: 0;
+    padding: 15px 0;
+    background-color: #f0f4f8;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+}
+
+.main-wrapper {
+    width: 95%;
+    max-width: 700px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.video-container {
+    position: relative;
+    width: 100%;
+    background: #000;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+video { width: 100%; display: block; }
+
+/* 動画内テロップ */
+.video-telop {
+    position: absolute;
+    top: 15px; left: 15px; z-index: 10; color: white; pointer-events: none;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+}
+.telop-name { font-size: 14px; opacity: 0.9; }
+.telop-title { font-size: 18px; border-bottom: 2px solid rgba(0, 123, 255, 0.6); }
+
+/* 概要欄のデザイン（電話番号削除に伴い再構成） */
+.description-box {
+    background: white;
+    padding: 12px 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    color: #333;
+}
+
+.desc-header {
+    border-bottom: 1px solid #eee;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+}
+
+.description-box h3 { margin: 0; color: #007bff; font-size: 15px; }
+
+.desc-content p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* コントロール系 */
+.play-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    cursor: pointer; color: white; z-index: 30;
+}
+.play-icon { font-size: 50px; margin-bottom: 10px; }
+
+.controls-side-bar {
+    position: absolute;
+    top: 50%; right: 15px; transform: translateY(-50%);
+    display: none; flex-direction: column; gap: 12px; z-index: 20;
+}
+
+.bottom-controls-overlay {
+    position: absolute;
+    bottom: 15px; left: 0; width: 100%;
+    display: none; flex-direction: column; align-items: center; z-index: 25;
+}
+
+.left-controls { display: flex; align-items: center; gap: 10px; width: 90%; margin-bottom: 15px; }
+.center-controls { width: 90%; display: flex; flex-direction: column; align-items: center; gap: 19px; }
+
+.time-display { color: white; font-size: 12px; font-family: monospace; text-shadow: 1px 1px 2px rgba(0,0,0,0.8); }
+
+.mute-btn {
+    background: rgba(255, 255, 255, 0.9); color: #333; padding: 8px 12px;
+    border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 11px;
+}
+
+.has-started .controls-side-bar, .has-started .bottom-controls-overlay { display: flex; }
+.has-started .play-overlay { display: none; }
+
+#seekBar {
+    -webkit-appearance: none; appearance: none; width: 100%; height: 10px;
+    background: rgba(0, 123, 255, 0.25); border-radius: 5px; outline: none;
+}
+#seekBar::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 22px; height: 22px;
+    background: rgba(0, 123, 255, 0.2); border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+#volumeBar { accent-color: #007bff; width: 60px; }
+
+.control-btn {
+    background: rgba(255, 255, 255, 0.9); color: #333; width: 60px; padding: 10px 0;
+    border-radius: 10px; font-weight: bold; cursor: pointer; font-size: 11px; text-align: center;
+}
+.exit-btn { background: #333; color: white; }
+.stop-btn { background: #ff5050; color: white; }
